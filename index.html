@@ -276,6 +276,55 @@
       .reason,.promise,.photos .photo{transition:none!important}
     }
 
+  
+    /* Experiencias interactivas: sobre, visor del álbum y cápsula del tiempo. */
+    .letter-stage{display:grid;place-items:center}
+    .envelope-trigger{width:min(100%,620px);min-height:390px;padding:34px 22px;display:grid;justify-items:center;align-content:center;gap:13px;border:1px solid #e0c1fa55;border-radius:26px;background:radial-gradient(ellipse at 50% 15%,#a77bb52b,transparent 60%),linear-gradient(145deg,#35243f,#211627);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 22px 60px #08050d44,inset 0 1px #ffffff12;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .envelope-trigger:hover{transform:translateY(-4px);border-color:#e8d0a2aa;box-shadow:0 28px 70px #08050d66,inset 0 1px #ffffff18}
+    .envelope-trigger:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+    .envelope-kicker{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+    .envelope-trigger>strong{font:600 clamp(1.4rem,4vw,1.9rem) var(--serif);color:#f6e9ff}
+    .envelope-hint{color:var(--muted);font-size:.9rem}
+    .envelope-visual{position:relative;width:min(260px,72vw);height:170px;display:block;margin:5px auto 9px;perspective:800px}
+    .envelope-visual:before{content:"";position:absolute;inset:20px 0 0;border-radius:12px;background:linear-gradient(145deg,#a77bb5,#694579);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);box-shadow:0 15px 32px #08050d55}
+    .envelope-visual:after{content:"";position:absolute;inset:20px 0 0;border-radius:12px;background:linear-gradient(135deg,#815a91,#50335f);clip-path:polygon(0 100%,0 0,50% 54%,100% 0,100% 100%);border:1px solid #f6e9ff30}
+    .envelope-paper{position:absolute;z-index:1;left:14%;right:14%;top:5px;height:112px;display:grid;place-items:center;border-radius:8px 8px 3px 3px;background:linear-gradient(160deg,#fff8ef,#e9d8ed);color:#76517f;font-size:2.5rem;box-shadow:0 4px 15px #08050d33;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+    .envelope-flap{position:absolute;z-index:3;left:0;right:0;top:20px;height:100px;background:linear-gradient(145deg,#b58ac2,#79558d);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .48s ease;filter:drop-shadow(0 3px 3px #08050d22)}
+    .envelope-seal{position:absolute;z-index:4;left:50%;top:85px;transform:translateX(-50%);width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d7a7c7,#9b5d83);border:1px solid #f7d9e8aa;color:#fff;font-size:1.3rem;box-shadow:0 4px 13px #08050d44;transition:opacity .25s,transform .3s}
+    .envelope-trigger.is-opening .envelope-flap{transform:rotateX(180deg)}
+    .envelope-trigger.is-opening .envelope-paper{transform:translateY(-68px)}
+    .envelope-trigger.is-opening .envelope-seal{opacity:0;transform:translate(-50%,-15px) scale(.7)}
+    dialog{max-width:min(760px,calc(100% - 28px));max-height:min(88dvh,900px);padding:0;border:1px solid #e0c1fa77;border-radius:24px;background:transparent;color:var(--ink);overflow:auto;box-shadow:0 30px 100px #0009}
+    dialog::backdrop{background:#09060dcc;backdrop-filter:blur(8px)}
+    dialog[open]{animation:dialog-appear .28s ease both}
+    @keyframes dialog-appear{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .dialog-paper{position:relative;padding:clamp(28px,6vw,52px);text-align:center;background:radial-gradient(ellipse at 50% 0%,#68487866,transparent 55%),linear-gradient(145deg,#30213a,#1d1425);line-height:1.85}
+    .dialog-paper:before{content:"";position:absolute;inset:11px;border:1px solid #e8c9ef22;border-radius:15px;pointer-events:none}
+    .dialog-paper h3,.album-dialog-card h3,.time-capsule h3{font:600 clamp(1.55rem,4vw,2rem) var(--serif);color:#f0dcfa;margin:0 0 18px}
+    .dialog-paper p{max-width:610px;margin:0 auto 17px;color:#eaddec}
+    .dialog-paper .seal{display:grid;place-items:center;width:64px;height:64px;margin:4px auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9b72ae,#593c70 72%);border:1px solid #e8c9ef88;font-size:1.9rem;box-shadow:0 8px 24px #100b1566}
+    .dialog-paper .letter-greeting{font:italic 1.35rem var(--serif);color:#f2dff9;margin-bottom:6px}
+    .dialog-paper .quote{margin-top:22px;padding-top:17px;border-top:1px solid #e8c9ef26}
+    .dialog-close{position:sticky;float:right;top:12px;right:12px;z-index:5;width:42px;height:42px;border:1px solid #e8c9ef55;border-radius:50%;background:#ffffff12;color:var(--ink);font:400 1.8rem/1 var(--sans);cursor:pointer}
+    .album-dialog{width:min(560px,calc(100% - 28px))}
+    .album-dialog-card{position:relative;padding:clamp(26px,5vw,42px);text-align:center;background:linear-gradient(145deg,#30213a,#1d1425)}
+    .album-dialog-visual{clear:both;min-height:170px;display:grid;place-items:center;margin:16px 0 20px;border:1px dashed #e0c1fa66;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#a77bb52b,transparent 65%),#ffffff05;color:var(--lilac);font-size:4rem}
+    .album-dialog-visual img{display:block;max-width:100%;max-height:58dvh;object-fit:contain;border-radius:12px}
+    .album-dialog-card p{color:var(--muted);margin:0 auto 22px;max-width:420px}
+    .photo-open{font:inherit;color:inherit;text-align:center;cursor:pointer;width:100%;appearance:none;-webkit-appearance:none}
+    .photo-open:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+    .time-capsule{max-width:760px;margin:42px auto 0;text-align:center;background:radial-gradient(ellipse at 50% 0%,#8a5c9b33,transparent 65%),linear-gradient(145deg,#30213a,#211627)}
+    .capsule-icon{width:58px;height:58px;margin:0 auto 15px;display:grid;place-items:center;border:1px solid #e0c1fa66;border-radius:50%;color:var(--lilac);font-size:1.8rem;background:#ffffff0a}
+    .time-capsule .kicker{margin-bottom:7px}
+    .time-capsule h3{margin-bottom:8px}
+    .time-capsule>p{color:var(--muted);margin:7px auto;max-width:540px}
+    .time-capsule .capsule-date{color:var(--gold);font-size:.84rem;letter-spacing:.04em}
+    .capsule-countdown{font:600 1.08rem var(--serif);color:var(--lilac)!important;min-height:1.7em;margin:18px auto!important}
+    .time-capsule button:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.65)}
+    .capsule-paper{max-width:700px}
+    @media(max-width:700px){.envelope-trigger{min-height:350px;padding:26px 16px}.envelope-visual{height:150px;width:min(230px,70vw)}.envelope-paper{height:100px}.envelope-flap{height:90px}.envelope-seal{top:77px}.time-capsule{margin-top:28px}.dialog-paper{padding:32px 24px}.album-dialog-card{padding:25px 20px}}
+    @media(prefers-reduced-motion:reduce){.envelope-trigger,.envelope-paper,.envelope-flap,.envelope-seal,dialog[open]{animation:none!important;transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -287,11 +336,66 @@
 <section class="section" id="tiempo"><div class="wrap center"><div class="section-head"><div class="kicker">Desde que comenzó lo nuestro</div><h2>El tiempo contigo</h2><p>30 de octubre de 2026 · 00:00 · Nicaragua</p></div><div class="counter" aria-live="off"><div class="countbox"><strong id="days">0</strong><span>Días</span></div><div class="countbox"><strong id="hours">00</strong><span>Horas</span></div><div class="countbox"><strong id="minutes">00</strong><span>Minutos</span></div><div class="countbox"><strong id="seconds">00</strong><span>Segundos</span></div></div><p class="quote">Cada segundo a tu lado es un motivo más para sonreír.</p></div></section>
 
 <section class="section" id="historia"><div class="wrap"><div class="section-head"><div class="kicker">Todo tuvo un comienzo</div><h2>Nuestra historia</h2><p>Lo que empezó como una conversación sencilla fue encontrando su propio lugar en nuestros corazones.</p></div><div class="story timeline" role="list" aria-label="Nuestra historia, en orden y sin fechas específicas"><article role="listitem"><b>Un primer encuentro</b><p>Nos conocimos en TikTok. Al principio hablábamos con naturalidad, sin imaginar todo lo bonito que podía venir después.</p></article><article role="listitem"><b>De a poco, más cerca</b><p>Te agregué a un grupo de WhatsApp y, entre conversaciones, fuimos acercándonos cada vez más.</p></article><article role="listitem"><b>Algo especial</b><p>Pasamos a hablar en privado. Las charlas cotidianas se volvieron importantes y descubrimos que lo nuestro iba en serio.</p></article></div></div></section>
-<section class="section" id="carta"><div class="wrap"><div class="section-head"><div class="kicker">Unas palabras para ti</div><h2>Una carta de corazón</h2></div><div class="panel letter" role="group" aria-label="Carta de amor"><div class="seal" aria-hidden="true">💌</div><p class="letter-greeting">Mi amor,</p><p>Quiero que sepas lo feliz que me hace tenerte en mi vida. Me encanta tu personalidad, la forma linda en que me tratas y todas esas cosas que tenemos en común. Me hace bien saber que me amas y sentir que estamos construyendo algo bonito juntos.</p><p>No necesito que cada día sea perfecto. Quiero que podamos hablar, reír, aprender, comprendernos y elegir cuidar esto que tenemos. Me ilusiona todo lo que todavía nos queda por vivir y conocer a tu lado.</p><p>Esta página es una pequeña forma de recordarte lo importante que eres para mí. Ojalá cada vez que la visites encuentres una razón para sonreír.</p><p class="quote">Con todo mi cariño, mi amor. 💜</p></div></div></section>
+<section class="section" id="carta"><div class="wrap"><div class="section-head"><div class="kicker">Unas palabras para ti</div><h2>Una carta de corazón</h2></div><div class="letter-stage">
+<button class="envelope-trigger" id="openLoveLetter" type="button" aria-haspopup="dialog" aria-controls="loveLetterDialog">
+  <span class="envelope-kicker">Una carta solo para ti</span>
+  <span class="envelope-visual" aria-hidden="true"><span class="envelope-paper">💌</span><span class="envelope-flap"></span><span class="envelope-seal">♡</span></span>
+  <strong>Abre tu carta, mi amor</strong>
+  <span class="envelope-hint">Hay unas palabras esperando por ti.</span>
+  <span class="btn">Desatar el lazo ♡</span>
+</button>
+<dialog class="love-dialog" id="loveLetterDialog" aria-labelledby="loveLetterTitle">
+  <article class="dialog-paper">
+    <button class="dialog-close" id="closeLoveLetter" type="button" aria-label="Cerrar carta">×</button>
+    <div class="seal" aria-hidden="true">💌</div>
+    <p class="letter-greeting">Mi amor,</p>
+    <h3 id="loveLetterTitle">Unas palabras para ti</h3>
+    <p>Quiero que sepas lo feliz que me hace tenerte en mi vida. Me encanta tu personalidad, la forma linda en que me tratas y todas esas cosas que tenemos en común. Me hace bien saber que me amas y sentir que estamos construyendo algo bonito juntos.</p>
+    <p>No necesito que cada día sea perfecto. Quiero que podamos hablar, reír, aprender, comprendernos y elegir cuidar esto que tenemos. Me ilusiona todo lo que todavía nos queda por vivir y conocer a tu lado.</p>
+    <p>Esta página es una pequeña forma de recordarte lo importante que eres para mí. Ojalá cada vez que la visites encuentres una razón para sonreír.</p>
+    <p class="quote">Con todo mi cariño, mi amor. 💜</p>
+    <button class="btn" id="finishLoveLetter" type="button">Guardar en mi corazón ♡</button>
+  </article>
+</dialog>
+</div></div></section>
 <section class="section" id="razones"><div class="wrap"><div class="section-head"><div class="kicker">Pequeñas y grandes cosas</div><h2>100 razones</h2><p>Una lista para recordarte algunas de las razones por las que eres tan especial para mí.</p></div><div class="panel listbox"><div class="items" id="reasons"></div></div></div></section>
 <section class="section" id="promesas"><div class="wrap"><div class="section-head"><div class="kicker">Con cariño y responsabilidad</div><h2>100 promesas</h2><p>No son palabras para quedar bonitas: son maneras de recordar cómo quiero cuidar nuestra relación, día a día.</p></div><div class="panel listbox"><div class="items" id="promises"></div></div></div></section>
 <section class="section" id="futuro"><div class="wrap"><div class="section-head"><div class="kicker">Sueños que me ilusionan</div><h2>Un futuro contigo</h2><p>Son deseos que guardo con mucho cariño. Me emociona imaginar que algún día podamos vivirlos juntos.</p></div><div class="dreams"><article class="dream"><div class="symbol">💍</div><h3>Casarme contigo</h3><p>Elegirnos y celebrar nuestro amor rodeados de quienes queremos.</p></article><article class="dream"><div class="symbol">🏡</div><h3>Nuestro hogar</h3><p>Vivir juntos y construir un lugar lleno de paz, cariño y complicidad.</p></article><article class="dream"><div class="symbol">👨‍👩‍👧</div><h3>Una familia</h3><p>El sueño de tener una hija juntos y verla crecer rodeada de amor.</p></article></div></div></section>
-<section class="section" id="recuerdos"><div class="wrap"><div class="section-head"><div class="kicker">Un espacio para lo que vendrá</div><h2>Nuestros recuerdos</h2><p>Aún nos quedan muchas fotografías por tomar. Por ahora dejamos aquí el espacio para esos momentos que algún día podremos guardar.</p><p class="album-note">Tres pequeños lugares para guardar nuestra historia, foto a foto. ♡</p></div><div class="photos"><div class="photo" role="group" aria-label="Espacio reservado para nuestra primera foto"><div><span aria-hidden="true">♡</span><p>Nuestra primera foto</p><small class="tiny">Foto próximamente</small></div></div><div class="photo" role="group" aria-label="Espacio reservado para una foto de un día especial"><div><span aria-hidden="true">✧</span><p>Un día especial</p><small class="tiny">Foto próximamente</small></div></div><div class="photo" role="group" aria-label="Espacio reservado para un recuerdo en fotografía"><div><span aria-hidden="true">☾</span><p>Un recuerdo juntos</p><small class="tiny">Foto próximamente</small></div></div></div></div></section>
+<section class="section" id="recuerdos"><div class="wrap"><div class="section-head"><div class="kicker">Un espacio para lo que vendrá</div><h2>Nuestros recuerdos</h2><p>Aún nos quedan muchas fotografías por tomar. Por ahora dejamos aquí el espacio para esos momentos que algún día podremos guardar.</p><p class="album-note">Tres pequeños lugares para guardar nuestra historia, foto a foto. ♡</p></div><div class="photos" aria-label="Álbum de recuerdos">
+<button class="photo photo-open" type="button" data-photo-title="Nuestra primera foto" aria-label="Abrir espacio para nuestra primera foto" aria-haspopup="dialog"><div><span aria-hidden="true">♡</span><p>Nuestra primera foto</p><small class="tiny">Foto próximamente · Tocar para ampliar</small></div></button>
+<button class="photo photo-open" type="button" data-photo-title="Un día especial" aria-label="Abrir espacio para una foto de un día especial" aria-haspopup="dialog"><div><span aria-hidden="true">✧</span><p>Un día especial</p><small class="tiny">Foto próximamente · Tocar para ampliar</small></div></button>
+<button class="photo photo-open" type="button" data-photo-title="Un recuerdo juntos" aria-label="Abrir espacio para un recuerdo en fotografía" aria-haspopup="dialog"><div><span aria-hidden="true">☾</span><p>Un recuerdo juntos</p><small class="tiny">Foto próximamente · Tocar para ampliar</small></div></button>
+</div>
+<dialog class="album-dialog" id="albumDialog" aria-labelledby="albumDialogTitle">
+  <div class="album-dialog-card">
+    <button class="dialog-close" id="closeAlbumDialog" type="button" aria-label="Cerrar recuerdo">×</button>
+    <div id="albumDialogVisual" class="album-dialog-visual" aria-hidden="true">♡</div>
+    <h3 id="albumDialogTitle">Un recuerdo nuestro</h3>
+    <p id="albumDialogText">Este espacio está esperando una fotografía real de ustedes. Cuando tengan ese recuerdo, podrá ocupar este lugar. 💜</p>
+    <button class="btn ghost" id="finishAlbumDialog" type="button">Volver al álbum</button>
+  </div>
+</dialog>
+<div class="time-capsule panel">
+  <div class="capsule-icon" aria-hidden="true">✉</div>
+  <div class="kicker">Un mensaje para nuestro futuro</div>
+  <h3>Nuestra cápsula del tiempo</h3>
+  <p>Guardamos estas palabras para abrirlas cuando llegue nuestro primer aniversario.</p>
+  <p class="capsule-date">30 de octubre de 2027 · 00:00 · Nicaragua</p>
+  <p class="capsule-countdown" id="capsuleCountdown" role="status" aria-live="off">Preparando nuestro momento…</p>
+  <button class="btn" id="openCapsule" type="button" disabled>La cápsula sigue cerrada ♡</button>
+</div>
+<dialog class="capsule-dialog" id="capsuleDialog" aria-labelledby="capsuleDialogTitle">
+  <article class="dialog-paper capsule-paper">
+    <button class="dialog-close" id="closeCapsule" type="button" aria-label="Cerrar cápsula">×</button>
+    <div class="seal" aria-hidden="true">✉</div>
+    <p class="letter-greeting">Para nosotros, en este día especial:</p>
+    <h3 id="capsuleDialogTitle">Un año de nuestra historia</h3>
+    <p>Si estamos leyendo estas palabras, hemos llegado a nuestro primer aniversario. Quiero que hagamos una pausa para mirar todo lo que hemos aprendido, agradecer los momentos bonitos y recordar que lo más importante sigue siendo cuidarnos con amor, respeto y sinceridad.</p>
+    <p>Ojalá sigamos construyendo recuerdos, cumpliendo sueños y eligiéndonos también en los días cotidianos. Que nunca nos falten motivos para conversar, reír y crecer juntos.</p>
+    <p class="quote">Hoy también te elijo, mi amor. 💜</p>
+    <button class="btn" id="finishCapsule" type="button">Cerrar con cariño ♡</button>
+  </article>
+</dialog></div></section>
 <section class="section" id="abre"><div class="wrap"><div class="section-head"><div class="kicker">Para cualquier momento</div><h2>Ábreme cuando…</h2><p>Elige una carta y tócala para abrirla. Puedes cerrar una antes de abrir otra. 💌</p></div><div class="cards"><details class="letter-card"><summary>…tengas un día difícil</summary><p>Respira, mi amor. No tienes que resolverlo todo de una vez. Mereces paciencia, descanso y mucho cariño. Estoy de tu lado. Incluso en los días complicados, no olvides lo valiosa que eres.</p></details><details class="letter-card"><summary>…me extrañes</summary><p>Piensa en todo lo bonito que estamos construyendo. Aunque no esté a tu lado en ese instante, mi cariño por ti sigue aquí. Cada día nos acerca un poquito más a todos esos momentos que soñamos compartir.</p></details><details class="letter-card"><summary>…necesites sonreír</summary><p>Recuerda que hay alguien a quien le alegras el día con solo aparecer. Sí, eres tú. Tu existencia ya es motivo de alegría para mí. Te mando un abrazo enorme. 💜</p></details><details class="letter-card"><summary>…dudes de lo que siento</summary><p>Vuelve a esta página y recuerda que la hice pensando en ti, en nosotros y en todas las cosas bonitas que deseo compartir contigo. No quiero que mis palabras se queden aquí: quiero demostrártelo también con mis acciones.</p></details></div></div></section>
 <section class="section" id="sorpresa"><div class="wrap surprise"><div class="section-head"><div class="kicker">Un detalle al azar</div><h2>Una pequeña sorpresa</h2><p>Pulsa el botón cuando quieras leer algo bonito.</p></div><div class="panel"><div class="surprise-message" id="surpriseText" aria-live="polite" aria-atomic="true">Me gusta que seas parte de mis días. ♡</div><button class="btn" id="surpriseBtn" type="button">Dame una sorpresa ✨</button></div></div></section>
 <section class="section" id="juego"><div class="wrap"><div class="section-head"><div class="kicker">Un ratito para jugar</div><h2>¿Cuánto recuerdas de nosotros?</h2><p>Un juego sencillo sobre nuestra historia.</p></div><div class="panel quiz"><div id="quizArea"><p class="quiz-progress" id="quizProgress" aria-live="polite">Pregunta 1 de 4 · Aciertos: 0</p><h3 id="question" tabindex="-1" aria-live="polite" aria-atomic="true">¿Dónde nos conocimos?</h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn ghost" id="nextQuestion" type="button" hidden>Siguiente pregunta</button></div></div></div></section>
@@ -379,5 +483,75 @@ const topLink=document.querySelector(".top");
 function updateTopLink(){topLink.hidden=window.scrollY<480}
 window.addEventListener("scroll",updateTopLink,{passive:true});
 updateTopLink();
+
+/* Abrir la carta desde un sobre; el texto original permanece dentro del diálogo. */
+const loveEnvelope=document.getElementById("openLoveLetter");
+const loveDialog=document.getElementById("loveLetterDialog");
+function closeDialog(dialog){if(dialog?.open&&typeof dialog.close==="function")dialog.close();else dialog?.removeAttribute("open")}
+function openLoveLetter(){
+  if(!loveEnvelope||!loveDialog)return;
+  loveEnvelope.classList.add("is-opening");
+  const delay=window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:420;
+  window.setTimeout(()=>{if(typeof loveDialog.showModal==="function")loveDialog.showModal();else loveDialog.setAttribute("open","");},delay);
+}
+loveEnvelope?.addEventListener("click",openLoveLetter);
+["closeLoveLetter","finishLoveLetter"].forEach(id=>document.getElementById(id)?.addEventListener("click",()=>closeDialog(loveDialog)));
+loveDialog?.addEventListener("click",event=>{if(event.target===loveDialog)closeDialog(loveDialog)});
+loveDialog?.addEventListener("close",()=>loveEnvelope?.classList.remove("is-opening"));
+
+/* Visor reutilizable: los marcos siguen vacíos hasta que existan fotos reales. */
+const albumDialog=document.getElementById("albumDialog");
+const albumTitle=document.getElementById("albumDialogTitle");
+const albumText=document.getElementById("albumDialogText");
+const albumVisual=document.getElementById("albumDialogVisual");
+document.querySelectorAll(".photo-open").forEach(card=>card.addEventListener("click",()=>{
+  const title=card.dataset.photoTitle||"Un recuerdo nuestro";
+  const image=card.querySelector("img");
+  albumTitle.textContent=title;
+  albumVisual.replaceChildren();
+  if(image){
+    const enlarged=document.createElement("img");
+    enlarged.src=image.currentSrc||image.src;
+    enlarged.alt=image.alt||title;
+    albumVisual.append(enlarged);
+    albumText.textContent=card.dataset.photoDescription||"Un recuerdo para guardar con cariño. 💜";
+  }else{
+    albumVisual.textContent=card.querySelector("span")?.textContent||"♡";
+    albumText.textContent="Este espacio está esperando una fotografía real de ustedes. Cuando tengan ese recuerdo, podrá ocupar este lugar. 💜";
+  }
+  if(typeof albumDialog.showModal==="function")albumDialog.showModal();else albumDialog.setAttribute("open","");
+}));
+["closeAlbumDialog","finishAlbumDialog"].forEach(id=>document.getElementById(id)?.addEventListener("click",()=>closeDialog(albumDialog)));
+albumDialog?.addEventListener("click",event=>{if(event.target===albumDialog)closeDialog(albumDialog)});
+
+/* La cápsula solo se desbloquea al llegar al primer aniversario en Nicaragua. */
+const anniversaryDate=new Date("2027-10-30T00:00:00-06:00");
+const capsuleCountdown=document.getElementById("capsuleCountdown");
+const capsuleButton=document.getElementById("openCapsule");
+const capsuleDialog=document.getElementById("capsuleDialog");
+function updateCapsule(){
+  const remaining=anniversaryDate.getTime()-Date.now();
+  if(remaining<=0){
+    capsuleCountdown.textContent="Ha llegado nuestro primer aniversario. ♡";
+    capsuleButton.disabled=false;
+    capsuleButton.textContent="Abrir nuestra cápsula del tiempo 💌";
+    return;
+  }
+  capsuleButton.disabled=true;
+  const days=Math.floor(remaining/86400000);
+  const hours=Math.floor((remaining%86400000)/3600000);
+  const minutes=Math.floor((remaining%3600000)/60000);
+  const seconds=Math.floor((remaining%60000)/1000);
+  capsuleCountdown.textContent="Se abrirá en "+days+" días, "+hours+" h, "+minutes+" min y "+seconds+" s.";
+}
+updateCapsule();
+window.setInterval(updateCapsule,1000);
+capsuleButton?.addEventListener("click",()=>{
+  if(Date.now()<anniversaryDate.getTime())return;
+  if(typeof capsuleDialog.showModal==="function")capsuleDialog.showModal();else capsuleDialog.setAttribute("open","");
+});
+["closeCapsule","finishCapsule"].forEach(id=>document.getElementById(id)?.addEventListener("click",()=>closeDialog(capsuleDialog)));
+capsuleDialog?.addEventListener("click",event=>{if(event.target===capsuleDialog)closeDialog(capsuleDialog)});
+
 </script>
 </body></html>
