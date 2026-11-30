@@ -9,13 +9,18 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "index.html"
+CSS = ROOT / "assets" / "css" / "styles.css"
+JS = ROOT / "assets" / "js" / "main.js"
 source = HTML.read_text(encoding="utf-8")
+js_source = JS.read_text(encoding="utf-8")
 
 class SiteParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids = []
         self.links = []
+        self.stylesheets = []
+        self.scripts = []
         self.inline_scripts = []
         self._in_inline_script = False
         self._script_parts = []
@@ -26,9 +31,13 @@ class SiteParser(HTMLParser):
             self.ids.append(attrs["id"])
         if tag == "a" and attrs.get("href", "").startswith("#"):
             self.links.append(attrs["href"][1:])
-        if tag == "script" and not attrs.get("src"):
-            self._in_inline_script = True
-            self._script_parts = []
+        if tag == "link" and attrs.get("rel") == "stylesheet":
+            self.stylesheets.append(attrs.get("href", ""))
+        if tag == "script":
+            self.scripts.append(attrs.get("src", ""))
+            if not attrs.get("src"):
+                self._in_inline_script = True
+                self._script_parts = []
 
     def handle_data(self, data):
         if self._in_inline_script:
@@ -60,15 +69,24 @@ required_ids = {
 missing_ids = sorted(required_ids - id_set)
 assert not missing_ids, f"Required page elements are missing: {missing_ids}"
 
+assert parser.stylesheets == ["assets/css/styles.css"], (
+    f"Unexpected stylesheet references: {parser.stylesheets}"
+)
+assert CSS.is_file(), "Linked stylesheet is missing"
+assert parser.scripts == ["assets/js/main.js"], (
+    f"Unexpected script references: {parser.scripts}"
+)
+assert not parser.inline_scripts, "Inline JavaScript should remain extracted"
+assert JS.is_file(), "Linked JavaScript file is missing"
+
 for name in ("reasons", "promises"):
-    match = re.search(rf"const {name}\s*=\s*\[(.*?)\];", source, re.S)
+    match = re.search(rf"const {name}\s*=\s*\[(.*?)\];", js_source, re.S)
     assert match, f"Could not find the {name} content array"
     entries = re.findall(r'"(?:\\.|[^"\\])*"', match.group(1))
     assert len(entries) == 100, f"Expected 100 {name}, found {len(entries)}"
 
-assert parser.inline_scripts, "No inline JavaScript found"
 with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js_file:
-    js_file.write("\n".join(parser.inline_scripts))
+    js_file.write(js_source)
     js_file.flush()
     result = subprocess.run(
         ["node", "--check", js_file.name],
@@ -79,4 +97,4 @@ with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js_file
     assert result.returncode == 0, f"JavaScript syntax error:\n{result.stderr}"
 
 print("Site checks passed: unique IDs, valid internal links, required features,")
-print("100 reasons, 100 promises, and valid JavaScript syntax.")
+print("external CSS/JS assets, 100 reasons, 100 promises, and valid JavaScript.")
