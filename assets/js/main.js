@@ -48,31 +48,33 @@ document.getElementById('sharePage').addEventListener('click',async()=>{
   }finally{button.disabled=false}
 });
 // Indicar en la navegación la sección que se está leyendo.
-const sectionLinks=[...document.querySelectorAll('.navlinks a[href^="#"]')];
-let activeSectionHref="";
-const sectionObserver=new IntersectionObserver(entries=>{
-  const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
-  if(!visible.length)return;
-  const current="#"+visible[0].target.id;
-  if(current===activeSectionHref)return;
-  activeSectionHref=current;
+if ("IntersectionObserver" in window) {
+  const sectionLinks=[...document.querySelectorAll('.navlinks a[href^="#"]')];
+  let activeSectionHref="";
+  const sectionObserver=new IntersectionObserver(entries=>{
+    const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+    if(!visible.length)return;
+    const current="#"+visible[0].target.id;
+    if(current===activeSectionHref)return;
+    activeSectionHref=current;
+    sectionLinks.forEach(link=>{
+      if(link.getAttribute("href")===current)link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
+    const activeLink=sectionLinks.find(link=>link.getAttribute("href")===current);
+    const nav=document.querySelector(".navlinks");
+    if(activeLink&&nav&&window.matchMedia("(max-width:700px)").matches&&nav.scrollWidth>nav.clientWidth){
+      const linkRect=activeLink.getBoundingClientRect();
+      const navRect=nav.getBoundingClientRect();
+      const target=nav.scrollLeft+linkRect.left-navRect.left-(nav.clientWidth-linkRect.width)/2;
+      nav.scrollTo({left:Math.max(0,Math.min(target,nav.scrollWidth-nav.clientWidth)),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    }
+  },{rootMargin:"-130px 0px -60% 0px",threshold:0});
   sectionLinks.forEach(link=>{
-    if(link.getAttribute("href")===current)link.setAttribute("aria-current","location");
-    else link.removeAttribute("aria-current");
+    const section=document.querySelector(link.getAttribute("href"));
+    if(section)sectionObserver.observe(section);
   });
-  const activeLink=sectionLinks.find(link=>link.getAttribute("href")===current);
-  const nav=document.querySelector(".navlinks");
-  if(activeLink&&nav&&window.matchMedia("(max-width:700px)").matches&&nav.scrollWidth>nav.clientWidth){
-    const linkRect=activeLink.getBoundingClientRect();
-    const navRect=nav.getBoundingClientRect();
-    const target=nav.scrollLeft+linkRect.left-navRect.left-(nav.clientWidth-linkRect.width)/2;
-    nav.scrollTo({left:Math.max(0,Math.min(target,nav.scrollWidth-nav.clientWidth)),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   }
-},{rootMargin:"-130px 0px -60% 0px",threshold:0});
-sectionLinks.forEach(link=>{
-  const section=document.querySelector(link.getAttribute("href"));
-  if(section)sectionObserver.observe(section);
-});
 const topLink=document.querySelector(".top");
 function updateTopLink(){topLink.hidden=window.scrollY<480}
 window.addEventListener("scroll",updateTopLink,{passive:true});
@@ -140,6 +142,9 @@ function updateCapsule(){
 }
 updateCapsule();
 window.setInterval(updateCapsule,1000);
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden){updateCounter();updateCapsule();}
+});
 capsuleButton?.addEventListener("click",()=>{
   if(Date.now()<anniversaryDate.getTime())return;
   if(typeof capsuleDialog.showModal==="function")capsuleDialog.showModal();else capsuleDialog.setAttribute("open","");
