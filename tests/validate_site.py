@@ -61,14 +61,14 @@ missing_ids = sorted(required_ids - id_set)
 assert not missing_ids, f"Required page elements are missing: {missing_ids}"
 
 for name in ("reasons", "promises"):
-    match = re.search(rf"const {name}\\s*=\\s*\\[(.*?)\\];", source, re.S)
+    match = re.search(rf"const {name}\s*=\s*\[(.*?)\];", source, re.S)
     assert match, f"Could not find the {name} content array"
-    entries = re.findall(r'"(?:\\\\.|[^"\\\\])*"', match.group(1))
+    entries = re.findall(r'"(?:\\.|[^"\\])*"', match.group(1))
     assert len(entries) == 100, f"Expected 100 {name}, found {len(entries)}"
 
 assert parser.inline_scripts, "No inline JavaScript found"
 with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js_file:
-    js_file.write("\\n".join(parser.inline_scripts))
+    js_file.write("\n".join(parser.inline_scripts))
     js_file.flush()
     result = subprocess.run(
         ["node", "--check", js_file.name],
@@ -76,7 +76,7 @@ with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js_file
         text=True,
         check=False,
     )
-    assert result.returncode == 0, f"JavaScript syntax error:\\n{result.stderr}"
+    assert result.returncode == 0, f"JavaScript syntax error:\n{result.stderr}"
 
 print("Site checks passed: unique IDs, valid internal links, required features,")
 print("100 reasons, 100 promises, and valid JavaScript syntax.")
