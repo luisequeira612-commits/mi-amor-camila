@@ -78,6 +78,12 @@ assert parser.scripts == ["assets/js/main.js"], (
 )
 assert not parser.inline_scripts, "Inline JavaScript should remain extracted"
 assert JS.is_file(), "Linked JavaScript file is missing"
+assert 'if ("IntersectionObserver" in window)' in js_source, (
+    "Scroll navigation must not break browsers without IntersectionObserver"
+)
+assert 'document.addEventListener("visibilitychange"' in js_source, (
+    "Live counters should refresh when the page becomes visible again"
+)
 
 for name in ("reasons", "promises"):
     match = re.search(rf"const {name}\s*=\s*\[(.*?)\];", js_source, re.S)
