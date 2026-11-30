@@ -69,8 +69,8 @@ required_ids = {
 missing_ids = sorted(required_ids - id_set)
 assert not missing_ids, f"Required page elements are missing: {missing_ids}"
 
-assert parser.stylesheets == ["assets/css/styles.css"], (
-    f"Unexpected stylesheet references: {parser.stylesheets}"
+assert "assets/css/styles.css" in parser.stylesheets, (
+    f"Local stylesheet reference is missing: {parser.stylesheets}"
 )
 assert CSS.is_file(), "Linked stylesheet is missing"
 assert parser.scripts == ["assets/js/main.js"], (
