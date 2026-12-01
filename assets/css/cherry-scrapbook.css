@@ -286,3 +286,132 @@ footer p{color:#ffe0e5}
  :where(a,button,summary):focus-visible{outline:3px solid Highlight}
  .btn,.answers button,.navlinks a{border:1px solid ButtonText}
 }
+
+
+/* High-contrast 3D Valentine refinement */
+:root{
+ --bg:#fff4f1;--panel:#ffffff;--panel2:#ffe1e5;--ink:#35101c;--muted:#68404a;
+ --lilac:#a5103b;--pink:#e83f68;--gold:#a85a3d;--line:#8f163b40;
+}
+body{
+ color:#35101c!important;
+ background:
+  radial-gradient(ellipse at 12% 3%,#ffd1da 0,transparent 27%),
+  radial-gradient(ellipse at 92% 35%,#ffe0d6 0,transparent 25%),
+  linear-gradient(180deg,#fff7f4 0%,#f9e8e2 48%,#fff5f1 100%)!important;
+}
+header{
+ background:linear-gradient(110deg,#68132e 0%,#94183e 58%,#b9274d 100%)!important;
+ border-bottom:1px solid #f7b7c5!important;
+ box-shadow:0 9px 28px #4c0d2240!important;
+}
+.brand{color:#fff7f5!important;text-shadow:0 2px 8px #31081788}
+.navlinks a{color:#fff0f2!important;border-color:#ffffff35!important;background:#ffffff12!important}
+.navlinks a:hover,.navlinks a:focus-visible,.navlinks a[aria-current=location]{
+ color:#65132d!important;background:#fff!important;border-color:#fff!important;
+ box-shadow:0 4px 12px #35081855!important;
+}
+.hero{
+ background:
+  radial-gradient(ellipse at 50% 100%,#ff9eaf 0,transparent 48%),
+  linear-gradient(135deg,#5d0d28 0%,#9c1740 48%,#e43d66 100%)!important;
+}
+.hero>div{
+ background:linear-gradient(145deg,#fffdfb 0%,#ffe8e9 100%)!important;
+ border:1px solid #fff!important;
+ box-shadow:0 28px 0 #5b102b,0 42px 75px #37081777,inset 0 2px 0 #fff!important;
+}
+.hero h1{color:#4d1024!important;text-shadow:0 3px 0 #f3c4cb!important}
+.hero h1 span{color:#b31342!important}
+.hero p{color:#59303b!important}
+.eyebrow,.hero .eyebrow{color:#8d1539!important}
+.btn{
+ color:#fff!important;
+ background:linear-gradient(150deg,#f05275 0%,#c51d4c 52%,#831332 100%)!important;
+ border:1px solid #7b1230!important;
+ box-shadow:0 5px 0 #68102b,0 11px 20px #65112b55,inset 0 1px 0 #ffffff77!important;
+ text-shadow:0 1px 2px #5b102b88!important;
+}
+.btn:hover{transform:translateY(-3px)!important;box-shadow:0 8px 0 #68102b,0 16px 24px #65112b55!important}
+.btn:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #68102b,0 5px 10px #65112b44!important}
+.section{background:linear-gradient(180deg,#fff8f5,#f7e9e3)!important}
+.section:nth-of-type(odd){background:linear-gradient(150deg,#f9e4e1,#fff3ef)!important}
+.section-head .kicker{
+ color:#7d1935!important;background:#fff!important;border:1px solid #d99aa7!important;
+ box-shadow:0 3px 0 #e7c2c1!important;
+}
+.section-head h2{color:#5a1029!important;text-shadow:0 2px 0 #fff!important}
+.section-head p{color:#593b42!important}
+.counter{gap:clamp(8px,2vw,16px)!important}
+.counter .countbox{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:24px 10px!important;border:1px solid #f7a8ba!important;border-radius:20px!important;
+ background:linear-gradient(150deg,#ed5275 0%,#bd1e4c 56%,#76122f 100%)!important;
+ box-shadow:0 7px 0 #5e1029,0 17px 28px #67152d44,inset 0 2px 0 #ffffff66!important;
+}
+.counter .countbox:before{
+ content:"";position:absolute;z-index:-1;inset:0 0 auto;height:42%;
+ background:linear-gradient(180deg,#ffffff35,transparent)!important;pointer-events:none;
+}
+.counter .countbox strong{
+ display:block!important;position:relative;color:#fff!important;opacity:1!important;
+ font:700 clamp(2.25rem,6vw,4rem)/1 var(--sans)!important;
+ font-variant-numeric:tabular-nums!important;letter-spacing:-.04em!important;
+ text-shadow:0 2px 0 #68132d,0 5px 12px #3b081c88!important;
+}
+.counter .countbox span{
+ display:block!important;color:#fff5f6!important;opacity:1!important;
+ font:700 .7rem/1.2 var(--sans)!important;letter-spacing:.12em!important;
+ text-shadow:0 1px 2px #4c0b2388!important;
+}
+.quote{color:#761633!important;text-shadow:0 1px 0 #fff!important}
+.panel,.quiz,.time-capsule,.story.timeline article,.dream,.letter-card{
+ color:#35101c!important;background:linear-gradient(145deg,#fff 0%,#ffeded 100%)!important;
+ border:1px solid #e5aab5!important;box-shadow:0 7px 0 #e6c5c1,0 17px 32px #57142a1c,inset 0 1px 0 #fff!important;
+}
+.story.timeline article b,.dream h3,.letter-card summary,.dialog-paper h3,.album-dialog-card h3,.time-capsule h3,.quiz h3{
+ color:#841637!important;
+}
+.story.timeline article p,.dream p,.letter-card p,.dialog-paper p,.album-dialog-card p{color:#593b42!important}
+.reason,.promise{
+ color:#48212c!important;background:#fff!important;border:1px solid #dfa5b0!important;
+ box-shadow:0 4px 0 #efd0d1,0 8px 14px #5a14200d!important;
+}
+.reason span,.promise span{color:#8d183b!important;font-weight:700!important}
+.dream{transform:translateY(0);transition:transform .22s,box-shadow .22s!important}
+.photos .photo{
+ background:linear-gradient(145deg,#fff,#ffe4e8)!important;border:2px dashed #b52a50!important;
+ box-shadow:inset 0 0 0 6px #fff,0 7px 0 #e5b9c1,0 15px 25px #5b14221c!important;
+}
+.photos .photo span{color:#a5103b!important}
+.photos .photo p{color:#5b1029!important}
+.photos .photo .tiny{color:#67434b!important}
+.answers button{
+ color:#421c28!important;background:#fff!important;border:1px solid #d78d9e!important;
+ box-shadow:0 4px 0 #edc9ce!important;
+}
+.answers button:hover{color:#74152f!important;background:#ffe5e9!important}
+.feedback{color:#851536!important;font-weight:700!important}
+.time-capsule{color:#35101c!important}
+.capsule-countdown{color:#851536!important}
+footer{background:linear-gradient(135deg,#4e0c25,#851536 58%,#c42c55)!important;color:#fff!important}
+footer h2,footer p{color:#fff!important}
+.top{
+ background:linear-gradient(145deg,#f05275,#8e1538)!important;color:#fff!important;
+ border:1px solid #fff!important;box-shadow:0 5px 0 #510c25,0 10px 20px #3b081c66!important;
+}
+:where(a,button,summary):focus-visible{outline:3px solid #ffbd3f!important;outline-offset:4px!important}
+@media(max-width:700px){
+ .counter .countbox{padding:20px 3px!important;border-radius:15px!important}
+ .counter .countbox strong{font-size:clamp(1.9rem,8vw,2.65rem)!important}
+ .counter .countbox span{font-size:.57rem!important;letter-spacing:.07em!important}
+ .hero>div{box-shadow:0 7px 0 #5b102b,0 24px 42px #37081766,inset 0 2px 0 #fff!important}
+ .navlinks a{min-height:42px!important}
+}
+@media(max-width:380px){
+ .counter .countbox strong{font-size:1.72rem!important}
+ .counter .countbox span{font-size:.52rem!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .dream,.btn{transition:none!important}
+}
