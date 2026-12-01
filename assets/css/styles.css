@@ -295,3 +295,56 @@
     .capsule-paper{max-width:700px}
     @media(max-width:700px){.envelope-trigger{min-height:350px;padding:26px 16px}.envelope-visual{height:150px;width:min(230px,70vw)}.envelope-paper{height:100px}.envelope-flap{height:90px}.envelope-seal{top:77px}.time-capsule{margin-top:28px}.dialog-paper{padding:32px 24px}.album-dialog-card{padding:25px 20px}}
     @media(prefers-reduced-motion:reduce){.envelope-trigger,.envelope-paper,.envelope-flap,.envelope-seal,dialog[open]{animation:none!important;transition:none!important}}
+
+    /* Lectura cómoda de diálogos en móviles y pantallas de poca altura. */
+    dialog{
+      max-height:min(88vh,900px);
+      max-height:min(88dvh,900px);
+      overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;
+    }
+    .dialog-close{
+      min-width:44px;
+      min-height:44px;
+      margin:0 0 8px 8px;
+      touch-action:manipulation;
+    }
+    .envelope-trigger,.photo-open,.answers button,.btn{
+      touch-action:manipulation;
+    }
+    @media(max-width:480px){
+      dialog{
+        max-width:calc(100% - 20px);
+        border-radius:19px;
+      }
+      .dialog-paper{
+        padding:30px 20px max(30px,env(safe-area-inset-bottom));
+        line-height:1.75;
+      }
+      .album-dialog-card{
+        padding:22px 16px max(24px,env(safe-area-inset-bottom));
+      }
+      .album-dialog-visual{
+        min-height:145px;
+        margin:12px 0 16px;
+      }
+      .dialog-close{
+        top:8px;
+        right:8px;
+      }
+    }
+    @media(max-height:560px) and (orientation:landscape){
+      dialog{
+        max-height:94vh;
+        max-height:94dvh;
+      }
+      .dialog-paper,.album-dialog-card{
+        padding-top:20px;
+        padding-bottom:20px;
+      }
+      .dialog-paper .seal{
+        width:52px;
+        height:52px;
+        margin-bottom:12px;
+      }
+    }
