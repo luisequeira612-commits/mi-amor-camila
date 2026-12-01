@@ -22,7 +22,20 @@ const promises = [
 "Construir un hogar desde el respeto, si llega ese día.","Seguir conociéndote sin creer que ya lo sé todo.","Acompañar tus proyectos cuando me lo permitas.","Ser agradecido por lo que compartimos.","Cuidar la confianza incluso cuando no estés presente.","No convertir un desacuerdo en una competencia.","Buscar tiempo de calidad contigo.","Ser transparente sobre mis decisiones.","Recordar que somos un equipo.","No dejar de demostrarte cariño.",
 "Aprender a amar mejor contigo.","Tratarte con ternura en lo cotidiano.","Respetar lo que nos hace diferentes.","Cuidar nuestros sueños compartidos.","Hablar contigo antes de tomar decisiones que nos afecten.","Estar dispuesto a mejorar.","No olvidar que el amor también se demuestra.","Construir contigo una relación sana.","Seguir eligiendo el diálogo y el respeto.","Hacer lo posible por cuidar este amor."
 ];
-function fillList(id, arr, label){document.getElementById(id).innerHTML=arr.map((v,i)=>'<div class="'+(id==='reasons'?'reason':'promise')+'"><span>'+label+' '+(i+1)+'</span>'+v+'</div>').join('')}
+function fillList(id, arr, label){
+  const container=document.getElementById(id);
+  if(!container)return;
+  const fragment=document.createDocumentFragment();
+  arr.forEach((value,index)=>{
+    const item=document.createElement("div");
+    item.className=id==="reasons"?"reason":"promise";
+    const number=document.createElement("span");
+    number.textContent=label+" "+(index+1);
+    item.append(number,document.createTextNode(value));
+    fragment.append(item);
+  });
+  container.replaceChildren(fragment);
+}
 fillList('reasons',reasons,'Razón');fillList('promises',promises,'Promesa');
 const start = new Date('2026-10-30T00:00:00-06:00');
 function updateCounter(){let diff=Math.max(0,Date.now()-start.getTime());let d=Math.floor(diff/86400000);diff%=86400000;let h=Math.floor(diff/3600000);diff%=3600000;let m=Math.floor(diff/60000);let s=Math.floor((diff%60000)/1000);document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0')}
