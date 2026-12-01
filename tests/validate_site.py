@@ -121,6 +121,15 @@ assert JS.is_file(), "Linked JavaScript file is missing"
 assert 'if ("IntersectionObserver" in window)' in js_source, (
     "Scroll navigation must not break browsers without IntersectionObserver"
 )
+assert "container.replaceChildren(fragment)" in js_source, (
+    "Content lists should be rendered with safe DOM nodes"
+)
+assert "document.createTextNode(value)" in js_source, (
+    "List content must be inserted as text, not interpreted as HTML"
+)
+assert "container.innerHTML" not in js_source, (
+    "Avoid injecting list content through innerHTML"
+)
 assert 'document.addEventListener("visibilitychange"' in js_source, (
     "Live counters should refresh when the page becomes visible again"
 )
