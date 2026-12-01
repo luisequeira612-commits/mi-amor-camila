@@ -130,6 +130,12 @@ assert "document.createTextNode(value)" in js_source, (
 assert "container.innerHTML" not in js_source, (
     "Avoid injecting list content through innerHTML"
 )
+assert ".innerHTML" not in js_source, (
+    "Avoid injecting dynamic page content through innerHTML"
+)
+assert "answerContainer.replaceChildren(answerButtons)" in js_source, (
+    "Quiz answers should be rendered with safe DOM nodes"
+)
 assert 'document.addEventListener("visibilitychange"' in js_source, (
     "Live counters should refresh when the page becomes visible again"
 )
