@@ -127,6 +127,9 @@ assert 'document.addEventListener("visibilitychange"' in js_source, (
 assert "function updateLiveDisplays()" in js_source, "Shared live display updater is missing"
 assert "if(document.hidden)return;" in js_source, "Live timers should pause while the page is hidden"
 assert js_source.count("setInterval(") == 1, "Live counters should use a single shared interval"
+assert js_source.count('addEventListener("toggle"') + js_source.count("addEventListener('toggle'") == 1, (
+    "Letter cards should register exactly one toggle listener"
+)
 assert 'document.querySelectorAll(".letter-card").forEach(card=>' in js_source, (
     "Letter cards should keep the single-open accordion behavior"
 )
