@@ -1,9 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<defs><radialGradient id="bg" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#593565"/><stop offset="0.5" stop-color="#180f20"/><stop offset="1" stop-color="#100b15"/></radialGradient><linearGradient id="t" x1="0" x2="1"><stop stop-color="#f5dffb"/><stop offset=".55" stop-color="#d9b8f2"/><stop offset="1" stop-color="#f0c2d9"/></linearGradient></defs>
-<rect width="1200" height="630" fill="url(#bg)"/>
-<circle cx="150" cy="120" r="2" fill="#f0d9aa"/><circle cx="1030" cy="155" r="2" fill="#e0c1fa"/><circle cx="920" cy="500" r="3" fill="#f0d9aa"/>
-<text x="600" y="210" text-anchor="middle" fill="#f0d9aa" font-family="Arial,sans-serif" font-size="22" letter-spacing="7">UN PEQUEÑO UNIVERSO HECHO CON AMOR</text>
-<text x="600" y="330" text-anchor="middle" fill="#fffaff" font-family="Georgia,serif" font-size="76" font-weight="600">Mi amor, Camila</text>
-<text x="600" y="405" text-anchor="middle" fill="url(#t)" font-family="Georgia,serif" font-size="38" font-style="italic">💜</text>
-<text x="600" y="500" text-anchor="middle" fill="#d1c1d8" font-family="Arial,sans-serif" font-size="24">Cada segundo a tu lado es un motivo más para sonreír</text>
+<defs>
+ <pattern id="gingham" width="44" height="44" patternUnits="userSpaceOnUse">
+  <rect width="44" height="44" fill="#8d2940"/><rect width="22" height="22" fill="#b34b5e" opacity=".62"/><rect x="22" y="22" width="22" height="22" fill="#b34b5e" opacity=".62"/><path d="M22 0V44M0 22H44" stroke="#f7e8df" stroke-opacity=".15" stroke-width="2"/>
+ </pattern>
+ <pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#f7eee6"/><path d="M0 17.5H18" stroke="#8d2940" stroke-opacity=".035"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#35101e" flood-opacity=".22"/></filter>
+ <linearGradient id="vinyl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d35a68"/><stop offset=".45" stop-color="#7c1832"/><stop offset="1" stop-color="#b43d55"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#paper)"/>
+<rect width="1200" height="78" fill="#58182b"/>
+<text x="600" y="51" text-anchor="middle" fill="#fff4eb" font-family="Arial,sans-serif" font-size="29" font-weight="700" letter-spacing="4">MI AMOR, CAMILA</text>
+<rect x="0" y="78" width="1200" height="7" fill="url(#gingham)"/>
+<!-- Main scrapbook composition -->
+<g filter="url(#shadow)">
+ <rect x="70" y="130" width="500" height="205" fill="url(#gingham)"/>
+ <rect x="88" y="148" width="464" height="169" fill="#f8eee5" stroke="#e5c8b9" stroke-width="2"/>
+ <path d="M128 176H530V289H128Z" fill="#fff9f1" stroke="#9d4b5a" stroke-width="2"/>
+ <path d="M128 176L329 263L530 176" fill="none" stroke="#b57c75" stroke-width="3"/>
+ <path d="M128 289L260 220L329 263L398 220L530 289" fill="#f0d9cf" stroke="#9d4b5a" stroke-width="2"/>
+ <path d="M329 204C303 169 250 199 329 270C408 199 355 169 329 204Z" fill="#9d2945"/>
+ <text x="329" y="306" text-anchor="middle" fill="#6b1d32" font-family="Georgia,serif" font-size="17" font-style="italic">Una carta para ti</text>
+</g>
+<g filter="url(#shadow)">
+ <rect x="610" y="130" width="520" height="205" fill="#651b31"/>
+ <rect x="628" y="148" width="484" height="169" fill="#f8eee5" stroke="#b98279" stroke-width="2"/>
+ <rect x="628" y="148" width="484" height="169" fill="url(#gingham)" opacity=".12"/>
+ <circle cx="870" cy="230" r="70" fill="url(#vinyl)" stroke="#6b1d32" stroke-width="3"/>
+ <circle cx="870" cy="230" r="21" fill="#f6e9df" stroke="#8b3448" stroke-width="3"/>
+ <circle cx="870" cy="230" r="5" fill="#8b3448"/>
+ <path d="M870 161V299M801 230H939" stroke="#f5d8cc" stroke-opacity=".18" stroke-width="2"/>
+ <text x="680" y="190" fill="#6b1d32" font-family="Georgia,serif" font-size="23" font-style="italic">our</text>
+ <text x="1050" y="190" text-anchor="end" fill="#6b1d32" font-family="Georgia,serif" font-size="23" font-style="italic">memories</text>
+ <text x="870" y="306" text-anchor="middle" fill="#6b1d32" font-family="Georgia,serif" font-size="16">♡</text>
+</g>
+<g filter="url(#shadow)">
+ <rect x="70" y="375" width="500" height="180" fill="#ead8d0"/>
+ <text x="320" y="423" text-anchor="middle" fill="#6b1d32" font-family="Georgia,serif" font-size="31" font-style="italic">Choose a surprise!</text>
+ <g transform="translate(180 450)"><path d="M0 30L35 0L70 30L35 75Z" fill="#8b263f"/><path d="M35 0C-5 -18 -7 19 35 15C77 19 75 -18 35 0Z" fill="#b9475b"/><path d="M35 15V75" stroke="#f7e8df" stroke-width="3"/></g>
+ <g transform="translate(285 450)"><path d="M0 30L35 0L70 30L35 75Z" fill="#8b263f"/><path d="M35 0C-5 -18 -7 19 35 15C77 19 75 -18 35 0Z" fill="#b9475b"/><path d="M35 15V75" stroke="#f7e8df" stroke-width="3"/></g>
+ <g transform="translate(390 450)"><path d="M0 30L35 0L70 30L35 75Z" fill="#8b263f"/><path d="M35 0C-5 -18 -7 19 35 15C77 19 75 -18 35 0Z" fill="#b9475b"/><path d="M35 15V75" stroke="#f7e8df" stroke-width="3"/></g>
+</g>
+<g filter="url(#shadow)">
+ <rect x="610" y="375" width="520" height="180" fill="url(#gingham)"/>
+ <rect x="628" y="393" width="484" height="144" fill="#fff8f0" stroke="#9b4a59" stroke-width="3"/>
+ <rect x="638" y="403" width="464" height="124" fill="none" stroke="#c79a89" stroke-width="1.5"/>
+ <text x="870" y="442" text-anchor="middle" fill="#6b1d32" font-family="Georgia,serif" font-size="35" font-style="italic">Mi amor, Camila</text>
+ <text x="870" y="482" text-anchor="middle" fill="#8b3448" font-family="Georgia,serif" font-size="24">♥</text>
+ <text x="870" y="510" text-anchor="middle" fill="#795b60" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">UN PEQUEÑO UNIVERSO HECHO CON AMOR</text>
+</g>
+<rect y="578" width="1200" height="52" fill="#58182b"/>
+<text x="45" y="613" fill="#fff1e7" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="2">HECHO CON AMOR</text>
+<text x="1155" y="613" text-anchor="end" fill="#fff1e7" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="2">PARA SIEMPRE ♡</text>
 </svg>
