@@ -22,6 +22,11 @@ class SiteParser(HTMLParser):
         self.stylesheets = []
         self.scripts = []
         self.inline_scripts = []
+        self.buttons = []
+        self.dialogs = []
+        self.images = []
+        self.external_blank_links = []
+        self.photo_slots = 0
         self._in_inline_script = False
         self._script_parts = []
 
@@ -29,6 +34,16 @@ class SiteParser(HTMLParser):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.append(attrs["id"])
+        if tag == "button":
+            self.buttons.append(attrs)
+        if tag == "dialog":
+            self.dialogs.append(attrs)
+        if tag == "img":
+            self.images.append(attrs)
+        if tag == "a" and attrs.get("target") == "_blank":
+            self.external_blank_links.append(attrs)
+        if tag == "button" and "photo-open" in attrs.get("class", "").split():
+            self.photo_slots += 1
         if tag == "a" and attrs.get("href", "").startswith("#"):
             self.links.append(attrs["href"][1:])
         if tag == "link" and attrs.get("rel") == "stylesheet":
@@ -51,6 +66,31 @@ class SiteParser(HTMLParser):
 parser = SiteParser()
 parser.feed(source)
 parser.close()
+
+# Basic accessibility and safe-markup guardrails.
+assert '<html lang="es">' in source, "The document must declare Spanish as its language"
+assert re.search(r'<meta\s+name=["\']viewport["\']', source), "Responsive viewport metadata is missing"
+assert re.search(r'<main\b[^>]*id=["\']contenido["\']', source), "Main content landmark is missing"
+assert re.search(r'<a\b[^>]*class=["\'][^"\']*skip-link', source), "Keyboard skip link is missing"
+assert parser.photo_slots == 3, f"Expected to preserve 3 empty photo placeholders, found {parser.photo_slots}"
+
+buttons_without_type = [button for button in parser.buttons if button.get("type") not in {"button", "submit", "reset"}]
+assert not buttons_without_type, f"Buttons without an explicit valid type: {buttons_without_type}"
+
+for dialog in parser.dialogs:
+    label_id = dialog.get("aria-labelledby")
+    assert label_id and label_id in set(parser.ids), (
+        f"Dialog needs an aria-labelledby target: {dialog}"
+    )
+
+for image in parser.images:
+    assert "alt" in image, f"Image missing alt text: {image}"
+
+for link in parser.external_blank_links:
+    rel = set(link.get("rel", "").lower().split())
+    assert {"noopener", "noreferrer"}.issubset(rel), (
+        f"External target=_blank link must use rel=noopener noreferrer: {link}"
+    )
 
 duplicates = [value for value, count in Counter(parser.ids).items() if count > 1]
 assert not duplicates, f"Duplicate HTML ids: {duplicates}"
@@ -103,4 +143,5 @@ with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js_file
     assert result.returncode == 0, f"JavaScript syntax error:\n{result.stderr}"
 
 print("Site checks passed: unique IDs, valid internal links, required features,")
-print("external CSS/JS assets, 100 reasons, 100 promises, and valid JavaScript.")
+print("external CSS/JS assets, accessible markup, three empty photo slots,")
+print("100 reasons, 100 promises, and valid JavaScript.")
