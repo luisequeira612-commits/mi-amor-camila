@@ -140,6 +140,11 @@ for name in ("reasons", "promises"):
     assert match, f"Could not find the {name} content array"
     entries = re.findall(r'"(?:\\.|[^"\\])*"', match.group(1))
     assert len(entries) == 100, f"Expected 100 {name}, found {len(entries)}"
+    without_strings = re.sub(r'"(?:\\.|[^"\\])*"', '""', match.group(1))
+    slots = without_strings.split(",")
+    assert all(slot.strip() for slot in slots[:-1]), (
+        f"The {name} array contains an empty item (an index gap)"
+    )
 
 with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js_file:
     js_file.write(js_source)
