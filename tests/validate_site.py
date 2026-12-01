@@ -69,9 +69,9 @@ parser.close()
 
 # Basic accessibility and safe-markup guardrails.
 assert '<html lang="es">' in source, "The document must declare Spanish as its language"
-assert re.search(r'<meta\\s+name=["\\']viewport["\\']', source), "Responsive viewport metadata is missing"
-assert re.search(r'<main\\b[^>]*id=["\\']contenido["\\']', source), "Main content landmark is missing"
-assert re.search(r'<a\\b[^>]*class=["\\'][^"\\']*skip-link', source), "Keyboard skip link is missing"
+assert re.search(r'<meta\s+name=["\']viewport["\']', source), "Responsive viewport metadata is missing"
+assert re.search(r'<main\b[^>]*id=["\']contenido["\']', source), "Main content landmark is missing"
+assert re.search(r'<a\b[^>]*class=["\'][^"\']*skip-link', source), "Keyboard skip link is missing"
 assert parser.photo_slots == 3, f"Expected to preserve 3 empty photo placeholders, found {parser.photo_slots}"
 
 buttons_without_type = [button for button in parser.buttons if button.get("type") not in {"button", "submit", "reset"}]
