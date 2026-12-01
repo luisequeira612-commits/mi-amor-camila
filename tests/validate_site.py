@@ -143,4 +143,5 @@ with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js_file
     assert result.returncode == 0, f"JavaScript syntax error:\n{result.stderr}"
 
 print("Site checks passed: unique IDs, valid internal links, required features,")
-print("external CSS/JS assets, accessible markup, three empty photo slots,")\nprint("100 reasons, 100 promises, and valid JavaScript.")
+print("external CSS/JS assets, accessible markup, three empty photo slots,")
+print("100 reasons, 100 promises, and valid JavaScript.")
