@@ -29,7 +29,7 @@ fillList('reasons',reasons,'Razón');fillList('promises',promises,'Promesa');
 document.querySelectorAll('.letter-card').forEach(card=>card.addEventListener('toggle',()=>{if(card.open){document.querySelectorAll('.letter-card').forEach(other=>{if(other!==card)other.open=false})}}));
 const start = new Date('2026-10-30T00:00:00-06:00');
 function updateCounter(){let diff=Math.max(0,Date.now()-start.getTime());let d=Math.floor(diff/86400000);diff%=86400000;let h=Math.floor(diff/3600000);diff%=3600000;let m=Math.floor(diff/60000);let s=Math.floor((diff%60000)/1000);document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0')}
-updateCounter();setInterval(updateCounter,1000);
+updateCounter();
 const surprises=["Me alegra que nuestros caminos se hayan encontrado. 💜","No tienes que hacer nada especial para ser importante para mí.","Quiero seguir descubriendo el mundo contigo, poquito a poquito.","Tu cariño hace que mis días sean más bonitos.","Hay muchos recuerdos que todavía nos esperan.","Gracias por formar parte de mi vida.","Hoy también tengo una razón para sonreír: tú.","Ojalá nunca te falten motivos para sentirte querida."];
 document.getElementById('surpriseBtn').addEventListener('click',()=>{const el=document.getElementById('surpriseText');let next=surprises[Math.floor(Math.random()*surprises.length)];if(el.textContent===next)next=surprises[(surprises.indexOf(next)+1)%surprises.length];el.textContent=next});
 const questions=[{q:'¿Dónde nos conocimos?',a:['En Instagram','En TikTok','En un juego'],c:1},{q:'¿Por dónde empezamos a acercarnos más?',a:['En un grupo de WhatsApp','En una llamada de trabajo','En una clase'],c:0},{q:'¿Qué fecha marca el comienzo oficial de nuestra relación?',a:['30 de octubre de 2026','14 de febrero de 2026','1 de noviembre de 2026'],c:0},{q:'¿Cuál es nuestra canción especial?',a:['Solo','You & Me','Mantra'],c:1}];let qi=0,score=0,answered=false,finished=false;const progress=document.getElementById('quizProgress'),nextButton=document.getElementById('nextQuestion');function renderQ(focusAnswer=false){const q=questions[qi];finished=false;answered=false;document.getElementById('question').textContent=q.q;progress.textContent='Pregunta '+(qi+1)+' de '+questions.length+' · Aciertos: '+score;document.getElementById('feedback').textContent='';nextButton.hidden=true;nextButton.textContent=qi===questions.length-1?'Ver resultado':'Siguiente pregunta';document.getElementById('answers').innerHTML=q.a.map((v,i)=>'<button type="button" data-i="'+i+'">'+v+'</button>').join('');document.querySelectorAll('#answers button').forEach(b=>b.addEventListener('click',()=>{if(answered)return;answered=true;document.querySelectorAll('#answers button').forEach(x=>{x.disabled=true;const selected=Number(x.dataset.i)===Number(b.dataset.i);if(Number(x.dataset.i)===q.c)x.classList.add('is-correct');else if(selected)x.classList.add('is-incorrect')});const ok=Number(b.dataset.i)===q.c;if(ok)score++;progress.textContent='Pregunta '+(qi+1)+' de '+questions.length+' · Aciertos: '+score;document.getElementById('feedback').textContent=ok?'¡Muy bien! 💜':'Casi. La respuesta que guardamos es: '+q.a[q.c]+'.';nextButton.hidden=false;nextButton.focus()}));if(focusAnswer)document.querySelector('#answers button')?.focus()}nextButton.addEventListener('click',()=>{if(finished){qi=0;score=0;renderQ(true);return}if(qi<questions.length-1){qi++;renderQ(true);return}finished=true;document.getElementById('question').textContent='¡Terminaste!';progress.textContent='Juego completado';document.getElementById('answers').innerHTML='';document.getElementById('feedback').textContent='Tu resultado: '+score+' de '+questions.length+' respuestas correctas. 💜';nextButton.textContent='Jugar otra vez';document.getElementById('question').focus()});renderQ();
@@ -140,10 +140,25 @@ function updateCapsule(){
   const seconds=Math.floor((remaining%60000)/1000);
   capsuleCountdown.textContent="Se abrirá en "+days+" días, "+hours+" h, "+minutes+" min y "+seconds+" s.";
 }
-updateCapsule();
-window.setInterval(updateCapsule,1000);
+function updateLiveDisplays(){
+  if(document.hidden)return;
+  updateCounter();
+  updateCapsule();
+}
+updateLiveDisplays();
+window.setInterval(updateLiveDisplays,1000);
 document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden){updateCounter();updateCapsule();}
+  if(!document.hidden)updateLiveDisplays();
+});
+
+// Mantener una sola carta desplegada a la vez.
+document.querySelectorAll(".letter-card").forEach(card=>{
+  card.addEventListener("toggle",()=>{
+    if(!card.open)return;
+    document.querySelectorAll(".letter-card").forEach(other=>{
+      if(other!==card)other.open=false;
+    });
+  });
 });
 capsuleButton?.addEventListener("click",()=>{
   if(Date.now()<anniversaryDate.getTime())return;
