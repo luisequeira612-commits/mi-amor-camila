@@ -10,6 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "index.html"
 CSS = ROOT / "assets" / "css" / "styles.css"
+EDITORIAL_CSS = ROOT / "assets" / "css" / "editorial.css"
 JS = ROOT / "assets" / "js" / "main.js"
 source = HTML.read_text(encoding="utf-8")
 js_source = JS.read_text(encoding="utf-8")
@@ -113,6 +114,11 @@ assert "assets/css/styles.css" in parser.stylesheets, (
     f"Local stylesheet reference is missing: {parser.stylesheets}"
 )
 assert CSS.is_file(), "Linked stylesheet is missing"
+assert "assets/css/editorial.css" in parser.stylesheets, "Editorial visual layer is not linked"
+assert EDITORIAL_CSS.is_file(), "Editorial visual stylesheet is missing"
+assert parser.stylesheets.index("assets/css/styles.css") < parser.stylesheets.index("assets/css/editorial.css"), (
+    "Editorial styles must load after the base stylesheet"
+)
 assert parser.scripts == ["assets/js/main.js"], (
     f"Unexpected script references: {parser.scripts}"
 )
