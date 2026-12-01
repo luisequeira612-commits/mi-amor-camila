@@ -622,3 +622,15 @@ footer h2,footer p{color:#fff!important}
 @media(prefers-reduced-motion:reduce){
  #carta .envelope-trigger,#carta .envelope-visual{transition:none!important}
 }
+
+
+/* The generated Valentine artwork is the visual centerpiece; keep the real letter interactive. */
+#carta .valentine-letter-art{
+ display:block;width:min(100%,360px);height:auto;aspect-ratio:5/4;object-fit:cover;
+ margin:26px auto 22px;border:2px solid #d7b47e;border-radius:12px;
+ box-shadow:0 12px 0 #3a081d,0 22px 35px #17030d99,inset 0 0 0 4px #fff8;
+}
+#carta .envelope-visual{display:none!important}
+@media(max-width:700px){
+ #carta .valentine-letter-art{width:min(100%,320px);margin:24px auto 20px;border-radius:9px}
+}
