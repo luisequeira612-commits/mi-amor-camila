@@ -415,3 +415,32 @@ footer h2,footer p{color:#fff!important}
 @media(prefers-reduced-motion:reduce){
  .dream,.btn{transition:none!important}
 }
+
+/* Luxury dimensional love letter; copy and behavior remain unchanged. */
+#carta .letter-stage{perspective:1400px}
+#carta .envelope-trigger{position:relative;isolation:isolate;overflow:hidden;min-height:470px;padding:38px 22px;border:1px solid #f8b9c8;border-radius:28px;background:radial-gradient(ellipse at 50% 12%,#ff9bad55,transparent 38%),linear-gradient(145deg,#a7193f,#74112e 55%,#4d0b23);box-shadow:0 12px 0 #3f091d,0 34px 65px #4a0b2455,inset 0 2px 0 #ffffff55,inset 0 -12px 24px #33081755;transform-style:preserve-3d}
+#carta .envelope-trigger:before{content:"";position:absolute;inset:13px;border:1px solid #ffdce466;border-radius:20px;pointer-events:none}
+#carta .envelope-kicker{position:relative;z-index:1;color:#ffe3e8;letter-spacing:.22em}
+#carta .envelope-visual{position:relative;z-index:1;width:min(320px,78vw);height:205px;margin:28px auto 24px;filter:drop-shadow(0 24px 20px #26051588);transform:translateZ(24px);transition:transform .35s}
+#carta .envelope-visual:before{content:"";position:absolute;z-index:0;left:7%;right:7%;bottom:0;height:78%;border-radius:12px 12px 18px 18px;background:linear-gradient(145deg,#ffdce0,#e9a6b4 48%,#c65b78);box-shadow:inset 0 2px 0 #fff9,0 7px 0 #7d1737}
+#carta .envelope-paper{position:absolute;z-index:1;left:17%;right:17%;top:0;height:78%;display:grid;place-items:center;border:1px solid #e7c4a7;border-radius:7px 7px 3px 3px;background:linear-gradient(135deg,#fffdf4,#f7e8d8);color:#a7193f;font-size:3.8rem;box-shadow:0 9px 17px #4a102644,inset 0 0 0 5px #fff9,inset 0 0 0 6px #e5c5ad;transform:translateY(-12px) rotate(-2deg)}
+#carta .envelope-flap{position:absolute;z-index:2;left:7%;right:7%;top:22%;height:0;border-left:143px solid transparent;border-right:143px solid transparent;border-top:104px solid #f4c1cb;filter:drop-shadow(0 4px 2px #74112e44)}
+#carta .envelope-seal{position:absolute;z-index:3;left:50%;top:52%;width:62px;height:62px;display:grid;place-items:center;transform:translate(-50%,-50%);border:2px solid #f9c8a8;border-radius:50%;background:radial-gradient(circle at 32% 25%,#f36b83,#a50e38 68%,#690c2b);color:#fff4e9;font:700 2rem var(--serif);box-shadow:0 5px 0 #650d2a,0 10px 16px #3a071d88,inset 0 2px 3px #ffffff77;text-shadow:0 2px 3px #5b0b28}
+#carta .envelope-trigger>strong{position:relative;z-index:1;color:#fff8f4;font:600 clamp(2.2rem,5vw,3.2rem)/1.05 var(--serif);text-shadow:0 3px 9px #3b071f77}
+#carta .envelope-hint{position:relative;z-index:1;margin:8px 0 22px;color:#ffe5e8}
+#carta .envelope-trigger .btn{position:relative;z-index:1;border-color:#ffe1d0}
+#carta .envelope-trigger:hover .envelope-visual{transform:translateY(-5px) translateZ(30px) rotateX(3deg)}
+#loveLetterDialog{width:min(680px,calc(100% - 28px));max-width:680px;max-height:min(88svh,900px);padding:clamp(12px,3vw,24px);overflow:auto;border:1px solid #dca5a4;border-radius:25px;background:linear-gradient(145deg,#fffaf1,#f4e3d7);box-shadow:0 35px 100px #23061488,0 0 0 7px #fff3}
+#loveLetterDialog .dialog-paper{position:relative;isolation:isolate;overflow:hidden;padding:clamp(30px,6vw,62px) clamp(23px,7vw,65px);border:1px solid #d8b99d;border-radius:7px;color:#42202a;background:radial-gradient(ellipse at 50% 0%,#ffffffcc,transparent 55%),repeating-linear-gradient(0deg,#8d573008 0,#8d573008 1px,transparent 1px,transparent 5px),linear-gradient(135deg,#fffdf5,#f8ecdc 55%,#fffaf0);box-shadow:0 13px 32px #4b1b2522,inset 0 0 0 7px #fff9,inset 0 0 0 8px #d8b99d}
+#loveLetterDialog .dialog-paper:before,#loveLetterDialog .dialog-paper:after{content:"✦";position:absolute;z-index:-1;color:#c79b7a66;font-size:1.2rem}
+#loveLetterDialog .dialog-paper:before{top:22px;left:24px}
+#loveLetterDialog .dialog-paper:after{right:24px;bottom:22px}
+#loveLetterDialog .seal{width:76px;height:76px;margin:0 auto 22px;display:grid;place-items:center;border:3px solid #e8c49d;border-radius:50%;background:radial-gradient(circle at 30% 24%,#f46d85,#b31242 65%,#700d2d);color:#fff5ec;font-size:2rem;box-shadow:0 6px 0 #720e30,0 13px 20px #6b163044,inset 0 2px 4px #ffffff77}
+#loveLetterDialog .letter-greeting{color:#9b2447!important;text-align:center;font:italic 1.8rem var(--serif)}
+#loveLetterDialog h3{margin:8px 0 26px;text-align:center;color:#6b1732!important;font:600 clamp(2.5rem,7vw,3.7rem)/.95 var(--serif)!important}
+#loveLetterDialog .dialog-paper>p:not(.letter-greeting){color:#4f3037!important;font:400 1rem/2 var(--sans)}
+#loveLetterDialog .dialog-paper .quote{margin:26px 0;color:#922044!important;text-align:center;font:italic 1.65rem/1.5 var(--serif)!important}
+#loveLetterDialog .dialog-close{z-index:2;top:17px;right:18px;color:#76152f!important;border:1px solid #d8b99d;border-radius:50%;background:#fff9ed;box-shadow:0 3px 0 #e0c5aa}
+#loveLetterDialog .dialog-paper>.btn{display:flex;width:max-content;max-width:100%;margin:28px auto 0}
+@media(max-width:700px){#carta .envelope-trigger{min-height:420px;padding:30px 16px;border-radius:23px}#carta .envelope-visual{width:min(285px,78vw);height:185px;margin:23px auto}#carta .envelope-flap{border-left-width:125px;border-right-width:125px;border-top-width:90px}#carta .envelope-seal{width:55px;height:55px}#loveLetterDialog{padding:9px;border-radius:19px}#loveLetterDialog .dialog-paper{padding:44px 22px 30px}#loveLetterDialog .dialog-paper>p:not(.letter-greeting){font-size:.94rem;line-height:1.9}#loveLetterDialog .dialog-close{top:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){#carta .envelope-visual{transition:none!important}}
